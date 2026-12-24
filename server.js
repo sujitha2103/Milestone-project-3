@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 5000;
 app.use(express.json());
 
 // 3. Connect to MongoDB
+console.log((process.env.MONGO_URI || "MISSING").replace(/:\/\/([^:]*):.*@/, "://$1:****@"));
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
     console.log("MongoDB connected successfully!");
